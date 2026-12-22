@@ -20,7 +20,8 @@ public class Exo4 {
         System.out.println("Que voulez vous faire ?");
         System.out.println("1 : Afficher les intervalles");
         System.out.println("2 : Ajouter un intervalle");
-        System.out.println("3 : Quitter");
+        System.out.println("3 : Calculer la longueur totale");
+        System.out.println("4 : Quitter");
         rep = sc.nextInt();
         return rep;
     }
@@ -84,6 +85,15 @@ public class Exo4 {
         afficherTableau(tabl);
         return tabl;
     }
+    
+    public static int longueurTotale(int tabl[][]) {
+        //somme des longueurs de tous les intervalles
+        int total = 0;
+        for (int i = 0; i < tabl.length; i++) {
+            total = total + (tabl[i][1] - tabl[i][0]);
+        }
+        return total;
+    }
 
     public static void main(String[] args) {
         int nb;
@@ -97,7 +107,7 @@ public class Exo4 {
         tab = new int[nb][2];
         remplirTableau(tab);
         rep=-1;
-        while (rep != 3) {
+        while (rep != 4) {
             rep = menu();
             switch (rep) {
                 case 1:
@@ -107,6 +117,9 @@ public class Exo4 {
                     tab = ajouterIntervalle(tab);
                     break;
                 case 3:
+                    System.out.println("Longueur totale : " + longueurTotale(tab));
+                    break;
+                case 4:
                     System.out.println("Au revoir");
                     break;
                 default:
