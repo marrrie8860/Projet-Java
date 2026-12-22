@@ -28,7 +28,7 @@ public class Exo4 {
      * Saisit un intervalle [a,b] à l'emplacement ind du tableau.
      * Redemande la saisie tant que a est supérieur à b.
      */
-    public static void proc1(int tabl[][], int ind) {
+    public static void saisirIntervalle(int tabl[][], int ind) {
         //saisie d'un intervalle
         Scanner sc;
         sc = new Scanner(System.in);
@@ -44,18 +44,18 @@ public class Exo4 {
     /**
      * Remplit tout le tableau en demandant à l'utilisateur de saisir chacun des intervalles, l'un après l'autre.
      */
-    public static void proc2(int tabl[][]) {
+    public static void remplirTableau(int tabl[][]) {
         //remplissage du tableau        
         int i;
         for (i = 1; i <= tabl.length; i++) {
             System.out.println("Quel est le " + i + "eme intervalle ?");
-            proc1(tabl, i-1);
+            saisirIntervalle(tabl, i-1);
         }
     }
     /**
      * Affiche tous les intervalles du tableau, numérotés, sous la forme [début,fin].
      */
-    public static void proc3(int tabl[][]) {
+    public static void afficherTableau(int tabl[][]) {
         //affichage du tableau
         int i;
         System.out.println("Voici les intervalles :");
@@ -68,7 +68,7 @@ public class Exo4 {
      * Ajoute un intervalle au tableau : crée un nouveau tableau d'une ligne de plus, recopie les anciens intervalles,
      * puis saisit le nouvel intervalle et affiche le résultat.
      */
-    public static int[][] proc4(int tabl[][]) {
+    public static int[][] ajouterIntervalle(int tabl[][]) {
         //ajout d'un intervalle  
         int[][] tabTemp;
         int nb1 = tabl.length + 1;
@@ -80,8 +80,8 @@ public class Exo4 {
             tabl[i] = tabTemp[i];
         }
         System.out.println("Quel est le nouvel intervalle ?");
-        proc1(tabl, nb1 - 1);
-        proc3(tabl);
+        saisirIntervalle(tabl, nb1 - 1);
+        afficherTableau(tabl);
         return tabl;
     }
 
@@ -95,16 +95,16 @@ public class Exo4 {
         System.out.println("Combien d'intervalles voulez-vous saisir ?");
         nb = sc.nextInt();
         tab = new int[nb][2];
-        proc2(tab);
+        remplirTableau(tab);
         rep=-1;
         while (rep != 3) {
             rep = menu();
             switch (rep) {
                 case 1:
-                    proc3(tab);
+                    afficherTableau(tab);
                     break;
                 case 2:
-                    tab = proc4(tab);
+                    tab = ajouterIntervalle(tab);
                     break;
                 case 3:
                     System.out.println("Au revoir");
