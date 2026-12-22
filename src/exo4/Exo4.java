@@ -24,7 +24,10 @@ public class Exo4 {
         rep = sc.nextInt();
         return rep;
     }
-
+    /**
+     * Saisit un intervalle [a,b] à l'emplacement ind du tableau.
+     * Redemande la saisie tant que a est supérieur à b.
+     */
     public static void proc1(int tabl[][], int ind) {
         //saisie d'un intervalle
         Scanner sc;
@@ -38,7 +41,9 @@ public class Exo4 {
             tabl[ind][1] = sc.nextInt();
         }
     }
-
+    /**
+     * Remplit tout le tableau en demandant à l'utilisateur de saisir chacun des intervalles, l'un après l'autre.
+     */
     public static void proc2(int tabl[][]) {
         //remplissage du tableau        
         int i;
@@ -47,7 +52,9 @@ public class Exo4 {
             proc1(tabl, i-1);
         }
     }
-
+    /**
+     * Affiche tous les intervalles du tableau, numérotés, sous la forme [début,fin].
+     */
     public static void proc3(int tabl[][]) {
         //affichage du tableau
         int i;
@@ -57,7 +64,10 @@ public class Exo4 {
         }
         System.out.println();
     }
-
+    /**
+     * Ajoute un intervalle au tableau : crée un nouveau tableau d'une ligne de plus, recopie les anciens intervalles,
+     * puis saisit le nouvel intervalle et affiche le résultat.
+     */
     public static int[][] proc4(int tabl[][]) {
         //ajout d'un intervalle  
         int[][] tabTemp;
