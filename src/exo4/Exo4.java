@@ -104,6 +104,10 @@ public class Exo4 {
 
         System.out.println("Combien d'intervalles voulez-vous saisir ?");
         nb = sc.nextInt();
+        while (nb <= 0) {
+            System.out.println("Erreur. Il faut au moins 1 intervalle. Recommencer :");
+            nb = sc.nextInt();
+        }
         tab = new int[nb][2];
         remplirTableau(tab);
         rep=-1;
